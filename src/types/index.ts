@@ -40,7 +40,15 @@ export interface Lead {
   emailSource: string;
   emailCandidates?: ContactCandidate[];
   phone: string;
+  /** Other phone numbers found on the website */
+  phones?: string[];
   whatsappUrl: string;
+  socials?: Partial<Record<SocialPlatform, string>>;
+  ownerName?: string;
+  ownerTitle?: string;
+  apps?: LeadApp[];
+  contactsStatus?: ContactsStatus;
+  contactsCheckedAt?: string;
   address: string;
   country: string;
   city: string;
@@ -287,10 +295,34 @@ export interface ContactCandidate {
   email: string;
   source: string;
   kind: 'found' | 'verified' | 'guessed';
+  /** owner = contains the owner's name, generic = info@/sales@..., other = anything else */
+  role?: 'owner' | 'generic' | 'other';
 }
+
+export type SocialPlatform = 'facebook' | 'instagram' | 'linkedin' | 'x' | 'tiktok' | 'youtube';
+
+export interface LeadApp {
+  store: 'apple' | 'google';
+  appId: string;
+  url: string;
+  name: string;
+  rating?: number;
+  ratingCount?: number;
+  lastUpdated?: string;
+  version?: string;
+  available: boolean;
+  problems: { severity: Severity; text: string }[];
+  checkedAt?: string;
+}
+
+export type ContactsStatus = '' | 'running' | 'done' | 'failed';
 
 export interface ContactsResult {
   candidates: ContactCandidate[];
   applied: { email: string; kind: string } | null;
   pagesChecked: number;
+  phones: string[];
+  socials: Partial<Record<SocialPlatform, string>>;
+  owner: { name: string; title: string } | null;
+  apps: LeadApp[];
 }

@@ -1,5 +1,5 @@
 import { flexRender, getCoreRowModel, useReactTable, type ColumnDef, type OnChangeFn, type RowSelectionState, type SortingState, type VisibilityState } from '@tanstack/react-table';
-import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, ExternalLink, Play, Plus, Tag, Trash2, Users, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, ArrowUpDown, Columns3, ExternalLink, Mail, MessageCircle, Phone, Play, Plus, Share2, Smartphone, Tag, Trash2, UserRound, Users, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { LeadFilters } from '@/api/leads';
@@ -173,6 +173,7 @@ export default function LeadsPage() {
       },
       { id: 'email', header: 'Email', cell: ({ row }) => row.original.email || <span className="text-muted-foreground">—</span> },
       { id: 'phone', header: 'Phone', cell: ({ row }) => <span className="whitespace-nowrap">{row.original.phone || <span className="text-muted-foreground">—</span>}</span> },
+      { id: 'reach', header: 'Reach', cell: ({ row }) => <ReachIcons lead={row.original} /> },
       {
         id: 'healthScore',
         header: () => <SortHeader label="Health" field="healthScore" filters={filters} onSort={onSort} />,
@@ -204,7 +205,7 @@ export default function LeadsPage() {
   const selectedIds = Object.keys(rowSelection).filter((k) => rowSelection[k]);
   const hasFilters = activeCount > 0;
   const toggleable = table.getAllLeafColumns().filter((c) => c.getCanHide());
-  const labels: Record<string, string> = { email: 'Email', phone: 'Phone', healthScore: 'Health', leadScore: 'Lead score', issueCount: 'Issues', status: 'Status', lastActivityAt: 'Last activity' };
+  const labels: Record<string, string> = { email: 'Email', phone: 'Phone', reach: 'Reach', healthScore: 'Health', leadScore: 'Lead score', issueCount: 'Issues', status: 'Status', lastActivityAt: 'Last activity' };
 
   return (
     <>
@@ -477,5 +478,29 @@ export default function LeadsPage() {
         }
       />
     </>
+  );
+}
+
+/** Which ways to reach the business were found. Each icon has a text label for screen readers and a tooltip. */
+function ReachIcons({ lead }: { lead: Lead }) {
+  const socials = Object.values(lead.socials ?? {}).filter(Boolean).length;
+  const items = [
+    { on: !!lead.ownerName, Icon: UserRound, label: lead.ownerName ? `Owner: ${lead.ownerName}` : '' },
+    { on: !!lead.email, Icon: Mail, label: 'Email' },
+    { on: !!lead.phone || (lead.phones?.length ?? 0) > 0, Icon: Phone, label: 'Phone' },
+    { on: !!lead.whatsappUrl, Icon: MessageCircle, label: 'WhatsApp' },
+    { on: socials > 0, Icon: Share2, label: socials ? plural(socials, 'social profile') : '' },
+    { on: (lead.apps?.length ?? 0) > 0, Icon: Smartphone, label: lead.apps?.length ? plural(lead.apps.length, 'app') : '' },
+  ].filter((i) => i.on);
+  if (items.length === 0) return <span className="text-muted-foreground">{lead.contactsStatus === 'running' ? 'Checking...' : '—'}</span>;
+  return (
+    <ul className="flex items-center gap-1.5" aria-label="Contact details found">
+      {items.map(({ Icon, label }) => (
+        <li key={label} title={label} className="flex size-6 items-center justify-center rounded-md bg-muted text-foreground">
+          <Icon className="size-3.5" aria-hidden />
+          <span className="sr-only">{label}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

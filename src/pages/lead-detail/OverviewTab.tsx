@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { AtSign, ExternalLink, MessageCircle, Plus, Star, Trash2, X } from 'lucide-react';
+import { ExternalLink, MessageCircle, Plus, Star, Trash2, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -10,12 +10,12 @@ import { ConfirmDialog } from '@/components/ui/dialog';
 import { Field, Input, Select, Textarea } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/primitives';
 import { useDeleteLead, useUpdateLead } from '@/hooks/useLeads';
-import { useFindContacts } from '@/hooks/useOutreach';
 import { LEAD_STATUSES } from '@/lib/constants';
 import { applyServerErrors } from '@/lib/forms';
 import { hostname } from '@/lib/format';
 import { toast } from 'sonner';
 import type { Lead, LeadStatus } from '@/types';
+import { ContactCard } from './ContactCard';
 
 const contactSchema = z.object({
   email: z.union([z.email('Enter a valid email address'), z.literal('')]),
@@ -42,7 +42,6 @@ function InfoRow({ label, children }: { label: string; children: React.ReactNode
 export function OverviewTab({ lead }: { lead: Lead }) {
   const update = useUpdateLead(lead.id);
   const del = useDeleteLead();
-  const find = useFindContacts(lead.id);
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [tag, setTag] = useState('');
@@ -189,43 +188,6 @@ export function OverviewTab({ lead }: { lead: Lead }) {
           </div>
 
           <form onSubmit={saveContact} noValidate className="flex flex-col gap-4 border-t pt-4">
-            <div className="flex flex-col gap-2 rounded-md bg-muted p-3 text-sm">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-medium">
-                  {lead.email ? (
-                    <>
-                      {lead.email} <span className="font-normal text-muted-foreground">({lead.emailSource || 'manual'})</span>
-                    </>
-                  ) : (
-                    'No email address yet'
-                  )}
-                </span>
-                <Button type="button" size="sm" variant="secondary" onClick={() => find.mutate()} loading={find.isPending}>
-                  <AtSign className="size-4" aria-hidden />
-                  Find email
-                </Button>
-              </div>
-              {(lead.emailCandidates?.length ?? 0) > 0 && (
-                <ul className="flex flex-col gap-1">
-                  {lead.emailCandidates!.map((c) => (
-                    <li key={c.email} className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="break-all">
-                        {c.email}{' '}
-                        <span className="text-xs text-muted-foreground">
-                          {c.kind === 'verified' ? 'verified' : c.kind === 'found' ? 'found on site' : 'guess, not confirmed'}: {c.source}
-                        </span>
-                      </span>
-                      {c.email !== lead.email && (
-                        <Button type="button" size="sm" variant="ghost" onClick={() => update.mutate({ email: c.email })}>
-                          Use this
-                        </Button>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <p className="text-xs text-muted-foreground">We read the home, contact and about pages. Guessed addresses (info@, contact@) are only offered when nothing was found.</p>
-            </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Email" error={contact.formState.errors.email?.message}>
                 {(a) => <Input type="email" {...a} {...contact.register('email')} />}
@@ -245,6 +207,8 @@ export function OverviewTab({ lead }: { lead: Lead }) {
           </form>
         </CardContent>
       </Card>
+
+      <ContactCard lead={lead} />
 
       <Card className="lg:col-span-2">
         <CardHeader>

@@ -18,8 +18,20 @@ export function useLeadOptions() {
   return useQuery({ queryKey: ['lead-options'], queryFn: leadsApi.options, staleTime: 60_000 });
 }
 
+/** A new lead's contact details are found in the background (about half a minute); poll until that finishes. */
+function contactsPending(lead: Lead | undefined): boolean {
+  if (!lead) return false;
+  if (lead.contactsStatus === 'running') return true;
+  return !lead.contactsStatus && Date.now() - new Date(lead.createdAt).getTime() < 3 * 60_000;
+}
+
 export function useLead(id: string) {
-  return useQuery({ queryKey: ['lead', id], queryFn: () => leadsApi.get(id), enabled: !!id });
+  return useQuery({
+    queryKey: ['lead', id],
+    queryFn: () => leadsApi.get(id),
+    enabled: !!id,
+    refetchInterval: (q) => (contactsPending(q.state.data) ? 4_000 : false),
+  });
 }
 
 export function useLeadActivities(id: string, enabled: boolean) {

@@ -33,8 +33,14 @@ export function useFindContacts(leadId: string) {
     mutationFn: () => outreachApi.findContacts(leadId),
     onSuccess: (r) => {
       invalidate();
-      if (r.candidates.length === 0) toast.message('No email address was found on the website.');
-      else toast.success(`Found ${plural(r.candidates.length, 'email address', 'email addresses')}`);
+      const found = [
+        r.candidates.length && plural(r.candidates.length, 'email address', 'email addresses'),
+        r.phones.length && plural(r.phones.length, 'phone number'),
+        Object.keys(r.socials).length && plural(Object.keys(r.socials).length, 'social profile'),
+        r.apps.length && plural(r.apps.length, 'app'),
+      ].filter(Boolean);
+      if (found.length === 0) toast.message('No contact details were found on the website.');
+      else toast.success(`Found ${found.join(', ')}`);
     },
     onError: (err) => toast.error(errorMessage(err)),
   });
