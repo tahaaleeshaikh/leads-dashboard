@@ -15,6 +15,7 @@ import { applyServerErrors } from '@/lib/forms';
 import { hostname } from '@/lib/format';
 import { toast } from 'sonner';
 import type { Lead, LeadStatus } from '@/types';
+import { SiteTypeBadge } from '@/components/shared/badges';
 import { ContactCard } from './ContactCard';
 
 const contactSchema = z.object({
@@ -114,6 +115,20 @@ export function OverviewTab({ lead }: { lead: Lead }) {
             <InfoRow label="Address">{lead.address || <span className="text-muted-foreground">—</span>}</InfoRow>
             <InfoRow label="Location">{[lead.city, lead.country].filter(Boolean).join(', ') || <span className="text-muted-foreground">—</span>}</InfoRow>
             <InfoRow label="Niche">{lead.niche || <span className="text-muted-foreground">—</span>}</InfoRow>
+            <InfoRow label="Website type">
+              {lead.siteType ? (
+                <span className="flex flex-col items-start gap-1">
+                  <SiteTypeBadge type={lead.siteType} />
+                  {(lead.siteTypeReasons ?? []).map((r) => (
+                    <span key={r} className="text-xs text-muted-foreground">
+                      {r}
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span className="text-muted-foreground">{lead.contactsStatus === 'done' || lead.contactsStatus === 'failed' ? 'The home page could not be read' : 'Not checked yet'}</span>
+              )}
+            </InfoRow>
             <InfoRow label="Google rating">
               {lead.rating === undefined ? (
                 <span className="text-muted-foreground">No rating</span>

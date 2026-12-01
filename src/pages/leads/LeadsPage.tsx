@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import type { LeadFilters } from '@/api/leads';
 import { AddLeadDialog } from '@/components/leads/AddLeadDialog';
-import { StatusPill } from '@/components/shared/badges';
+import { SiteTypeBadge, StatusPill } from '@/components/shared/badges';
 import { Pagination } from '@/components/shared/pagination';
 import { ScoreGauge } from '@/components/shared/score-gauge';
 import { EmptyState, ErrorState, PageHeader } from '@/components/shared/states';
@@ -16,7 +16,7 @@ import { Card, CheckboxCell, Checkbox, Skeleton } from '@/components/ui/primitiv
 import { Table, TBody, TD, TH, THead, TR } from '@/components/ui/table';
 import { useDebounce } from '@/hooks/useDebounce';
 import { contactsPending, useBulkLeads, useLeadOptions, useLeads } from '@/hooks/useLeads';
-import { LEAD_STATUSES } from '@/lib/constants';
+import { LEAD_STATUSES, SITE_TYPES } from '@/lib/constants';
 import { hostname, plural, timeAgo } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import type { Lead, LeadStatus } from '@/types';
@@ -37,6 +37,7 @@ function useFilters() {
       healthMin: num(params.get('healthMin')),
       healthMax: num(params.get('healthMax')),
       hasEmail: params.get('hasEmail') === 'true' ? true : params.get('hasEmail') === 'false' ? false : undefined,
+      siteType: SITE_TYPES.some((t) => t.value === params.get('siteType')) ? params.get('siteType')! : undefined,
       sort: SORTABLE.has(params.get('sort') ?? '') ? params.get('sort')! : 'createdAt',
       order: params.get('order') === 'asc' ? 'asc' : 'desc',
       page: Math.max(1, num(params.get('page')) ?? 1),
@@ -59,7 +60,7 @@ function useFilters() {
     );
   };
   const clear = () => setParams({}, { replace: true });
-  const active = ['q', 'status', 'niche', 'country', 'tag', 'healthMin', 'healthMax', 'hasEmail'].filter((k) => params.has(k));
+  const active = ['q', 'status', 'niche', 'country', 'tag', 'healthMin', 'healthMax', 'hasEmail', 'siteType'].filter((k) => params.has(k));
   return { filters, set, clear, activeCount: active.length };
 }
 
@@ -174,6 +175,7 @@ export default function LeadsPage() {
       { id: 'email', header: 'Email', cell: ({ row }) => row.original.email || <span className="text-muted-foreground">—</span> },
       { id: 'phone', header: 'Phone', cell: ({ row }) => <span className="whitespace-nowrap">{row.original.phone || <span className="text-muted-foreground">—</span>}</span> },
       { id: 'reach', header: 'Reach', cell: ({ row }) => <ReachIcons lead={row.original} /> },
+      { id: 'siteType', header: 'Website', cell: ({ row }) => (row.original.siteType ? <SiteTypeBadge type={row.original.siteType} /> : <span className="text-muted-foreground">—</span>) },
       {
         id: 'healthScore',
         header: () => <SortHeader label="Health" field="healthScore" filters={filters} onSort={onSort} />,
@@ -205,7 +207,7 @@ export default function LeadsPage() {
   const selectedIds = Object.keys(rowSelection).filter((k) => rowSelection[k]);
   const hasFilters = activeCount > 0;
   const toggleable = table.getAllLeafColumns().filter((c) => c.getCanHide());
-  const labels: Record<string, string> = { email: 'Email', phone: 'Phone', reach: 'Reach', healthScore: 'Health', leadScore: 'Lead score', issueCount: 'Issues', status: 'Status', lastActivityAt: 'Last activity' };
+  const labels: Record<string, string> = { email: 'Email', phone: 'Phone', reach: 'Reach', siteType: 'Website', healthScore: 'Health', leadScore: 'Lead score', issueCount: 'Issues', status: 'Status', lastActivityAt: 'Last activity' };
 
   return (
     <>
@@ -288,6 +290,18 @@ export default function LeadsPage() {
                 <option value="">Any</option>
                 <option value="true">With email</option>
                 <option value="false">Without email</option>
+              </Select>
+            )}
+          </Field>
+          <Field label="Website type">
+            {(a) => (
+              <Select {...a} value={filters.siteType ?? ''} onChange={(e) => set({ siteType: e.target.value || undefined })}>
+                <option value="">Any</option>
+                {SITE_TYPES.map((t) => (
+                  <option key={t.value} value={t.value}>
+                    {t.label}
+                  </option>
+                ))}
               </Select>
             )}
           </Field>

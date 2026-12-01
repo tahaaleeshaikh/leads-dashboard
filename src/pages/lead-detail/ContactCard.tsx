@@ -1,10 +1,10 @@
-import { BadgeCheck, ExternalLink, Loader2, Mail, MessageCircle, Phone, RefreshCw, Smartphone, Star, UserRound } from 'lucide-react';
+import { BadgeCheck, Check, ExternalLink, Loader2, Mail, MessageCircle, Phone, RefreshCw, Smartphone, Star, UserRound, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Badge, SeverityBadge } from '@/components/shared/badges';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/primitives';
 import { useUpdateLead } from '@/hooks/useLeads';
-import { useFindContacts } from '@/hooks/useOutreach';
+import { useDecideApp, useFindContacts } from '@/hooks/useOutreach';
 import { format } from 'date-fns';
 import { number, plural, timeAgo } from '@/lib/format';
 import type { ContactCandidate, Lead, LeadApp, Severity, SocialPlatform } from '@/types';
@@ -58,7 +58,9 @@ const MATCH: Record<NonNullable<LeadApp['match']>, { label: string; cls: string 
   possible: { label: 'Found by name, check it is theirs', cls: 'border-warning/30 bg-warning-soft text-warning' },
 };
 
-function MatchBadge({ match }: { match: NonNullable<LeadApp['match']> }) {
+function MatchBadge({ app }: { app: LeadApp }) {
+  if (app.confirmedByUser) return <Badge className="border-success/30 bg-success-soft text-success">Confirmed by you</Badge>;
+  const match = app.match ?? 'linked';
   return <Badge className={MATCH[match].cls}>{MATCH[match].label}</Badge>;
 }
 
@@ -79,7 +81,8 @@ function FindingList({ label, items }: { label: string; items: { severity: Sever
   );
 }
 
-function AppRow({ app }: { app: LeadApp }) {
+function AppRow({ app, leadId }: { app: LeadApp; leadId: string }) {
+  const decide = useDecideApp(leadId);
   const store = app.store === 'apple' ? 'App Store' : 'Google Play';
   const unknown = app.available && app.rating === undefined && app.ratingCount === undefined && !app.lastUpdated;
   return (
@@ -91,8 +94,21 @@ function AppRow({ app }: { app: LeadApp }) {
             <p className="break-words text-sm font-medium">{app.name || 'Unnamed app'}</p>
             <p className="text-xs text-muted-foreground">{[store, app.developer && `by ${app.developer}`].filter(Boolean).join(' ')}</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
-              <MatchBadge match={app.match ?? 'linked'} />
+              <MatchBadge app={app} />
             </div>
+            {app.match === 'possible' && (
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <span className="text-xs text-muted-foreground">Is this their app?</span>
+                <Button type="button" size="sm" variant="secondary" onClick={() => decide.mutate({ app, decision: 'confirm' })} loading={decide.isPending && decide.variables?.decision === 'confirm'} disabled={decide.isPending}>
+                  <Check className="size-4" aria-hidden />
+                  Yes, it is theirs
+                </Button>
+                <Button type="button" size="sm" variant="ghost" onClick={() => decide.mutate({ app, decision: 'reject' })} loading={decide.isPending && decide.variables?.decision === 'reject'} disabled={decide.isPending}>
+                  <X className="size-4" aria-hidden />
+                  Not theirs
+                </Button>
+              </div>
+            )}
           </div>
         </div>
         <a href={app.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 text-sm ${linkCls}`}>
@@ -119,6 +135,12 @@ function AppRow({ app }: { app: LeadApp }) {
               )}
             </dd>
           </div>
+          {app.releasedAt && (
+            <div className="flex gap-1">
+              <dt className="text-muted-foreground">Published</dt>
+              <dd>{format(new Date(app.releasedAt), 'MMM yyyy')}</dd>
+            </div>
+          )}
           {app.lastUpdated && (
             <div className="flex gap-1">
               <dt className="text-muted-foreground">Updated</dt>
@@ -142,6 +164,25 @@ function AppRow({ app }: { app: LeadApp }) {
         </p>
       )}
       {app.feedbackSummary && <p className="text-sm">{app.feedbackSummary}</p>}
+      {(app.features?.length ?? 0) > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <p className="text-xs font-medium text-muted-foreground">What the app offers, from its store description</p>
+          <ul className="flex flex-wrap gap-1.5">
+            {app.features!.map((f) => (
+              <li key={f.name} title={f.note} className="rounded-md border bg-surface px-2 py-1 text-xs font-medium">
+                {f.name}
+                {f.note && <span className="font-normal text-muted-foreground"> · {f.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {app.whatsNew && (
+        <details className="group text-sm">
+          <summary className="cursor-pointer text-xs font-medium text-muted-foreground hover:text-foreground">What&apos;s new in the latest version</summary>
+          <p className="mt-1 whitespace-pre-line text-muted-foreground [overflow-wrap:anywhere]">{app.whatsNew}</p>
+        </details>
+      )}
       <FindingList label="From the store listing" items={app.problems} />
       {(app.complaints?.length ?? 0) > 0 && (
         <div className="flex flex-col gap-1.5">
@@ -301,7 +342,7 @@ export function ContactCard({ lead }: { lead: Lead }) {
             ) : (
               <ul className="flex flex-col gap-3">
                 {apps.map((a) => (
-                  <AppRow key={`${a.store}:${a.appId}`} app={a} />
+                  <AppRow key={`${a.store}:${a.appId}`} app={a} leadId={lead.id} />
                 ))}
               </ul>
             )}

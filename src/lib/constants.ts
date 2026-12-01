@@ -1,4 +1,11 @@
-import type { AuditStatus, IssueCategory, LeadStatus, Severity } from '@/types';
+import type { AuditStatus, IssueCategory, LeadStatus, Severity, SiteType } from '@/types';
+
+export const SITE_TYPES: { value: SiteType; label: string; hint: string }[] = [
+  { value: 'landing', label: 'Landing page', hint: 'One page, or only a few pages' },
+  { value: 'app_landing', label: 'App landing page', hint: 'A short page that sends visitors to its app' },
+  { value: 'website', label: 'Full website', hint: 'Several pages (menu, about, branches...)' },
+  { value: 'webapp', label: 'Web app', hint: 'Customers log in or order on the site itself' },
+];
 
 export const LEAD_STATUSES: { value: LeadStatus; label: string }[] = [
   { value: 'new', label: 'New' },

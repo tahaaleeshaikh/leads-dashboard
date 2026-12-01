@@ -1,4 +1,4 @@
-import type { ContactsResult, Email, Language, Report, SendCheck, Tone } from '@/types';
+import type { ContactsResult, Email, Language, Lead, LeadApp, Report, SendCheck, Tone } from '@/types';
 import { http } from './client';
 
 export const outreachApi = {
@@ -6,6 +6,8 @@ export const outreachApi = {
   explain: (auditId: string) => http.post<{ queued: boolean }>(`/audits/${auditId}/explain`),
   // contacts
   findContacts: (leadId: string) => http.post<ContactsResult>(`/leads/${leadId}/contacts`),
+  decideApp: (leadId: string, app: Pick<LeadApp, 'store' | 'appId'>, decision: 'confirm' | 'reject') =>
+    http.post<Lead>(`/leads/${leadId}/apps/decision`, { store: app.store, appId: app.appId, decision }),
   // reports
   createReport: (leadId: string, input: { issueIds?: string[]; note?: string }) => http.post<Report>(`/leads/${leadId}/report`, input),
   leadReports: (leadId: string) => http.get<Report[]>(`/leads/${leadId}/reports`),

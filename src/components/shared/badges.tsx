@@ -1,8 +1,8 @@
 import { AlertOctagon, AlertTriangle, CheckCircle2, CircleDashed, Info, Loader2, XCircle } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { AUDIT_STATUS_LABEL, LEAD_STATUSES, SEVERITY_LABEL } from '@/lib/constants';
+import { AUDIT_STATUS_LABEL, LEAD_STATUSES, SEVERITY_LABEL, SITE_TYPES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import type { AuditStatus, LeadStatus, Severity } from '@/types';
+import type { AuditStatus, LeadStatus, Severity, SiteType } from '@/types';
 
 export function Badge({ className, children }: { className?: string; children: ReactNode }) {
   return <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-1 text-xs font-medium', className)}>{children}</span>;
@@ -56,5 +56,23 @@ export function AuditStatusBadge({ status }: { status: AuditStatus }) {
       <Icon className={cn('size-3', spin && 'animate-spin')} aria-hidden />
       {AUDIT_STATUS_LABEL[status]}
     </Badge>
+  );
+}
+
+const SITE_TYPE_STYLE: Record<SiteType, string> = {
+  landing: 'border-warning/30 bg-warning-soft text-foreground',
+  app_landing: 'border-info/30 bg-info-soft text-foreground',
+  website: 'bg-muted text-foreground',
+  webapp: 'border-success/30 bg-success-soft text-foreground',
+};
+
+/** The kind of website, as a label (the hint explains it on hover). */
+export function SiteTypeBadge({ type }: { type: SiteType | '' | undefined }) {
+  const t = SITE_TYPES.find((x) => x.value === type);
+  if (!t) return null;
+  return (
+    <span title={t.hint}>
+      <Badge className={SITE_TYPE_STYLE[t.value]}>{t.label}</Badge>
+    </span>
   );
 }

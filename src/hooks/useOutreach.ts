@@ -3,7 +3,7 @@ import { toast } from 'sonner';
 import { errorMessage } from '@/api/client';
 import { outreachApi } from '@/api/outreach';
 import { plural } from '@/lib/format';
-import type { Language, Tone } from '@/types';
+import type { Language, LeadApp, Tone } from '@/types';
 
 export function useLeadReports(leadId: string, enabled = true) {
   return useQuery({ queryKey: ['lead-reports', leadId], queryFn: () => outreachApi.leadReports(leadId), enabled });
@@ -41,6 +41,19 @@ export function useFindContacts(leadId: string) {
       ].filter(Boolean);
       if (found.length === 0) toast.message('No contact details were found on the website.');
       else toast.success(`Found ${found.join(', ')}`);
+    },
+    onError: (err) => toast.error(errorMessage(err)),
+  });
+}
+
+/** The owner says an app found by name is (or is not) the business's own. */
+export function useDecideApp(leadId: string) {
+  const invalidate = useInvalidate(leadId);
+  return useMutation({
+    mutationFn: ({ app, decision }: { app: LeadApp; decision: 'confirm' | 'reject' }) => outreachApi.decideApp(leadId, app, decision),
+    onSuccess: (_lead, v) => {
+      invalidate();
+      toast.success(v.decision === 'confirm' ? 'App confirmed. It will appear in reports and emails.' : 'App removed. It will not be added again.');
     },
     onError: (err) => toast.error(errorMessage(err)),
   });

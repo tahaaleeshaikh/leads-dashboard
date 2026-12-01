@@ -2,7 +2,7 @@ import { ArrowLeft, ExternalLink, Play, SearchX } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/api/client';
-import { StatusPill } from '@/components/shared/badges';
+import { SiteTypeBadge, StatusPill } from '@/components/shared/badges';
 import { ScoreGauge, scoreTone } from '@/components/shared/score-gauge';
 import { EmptyState, ErrorState } from '@/components/shared/states';
 import { Button, buttonVariants } from '@/components/ui/button';
@@ -95,6 +95,7 @@ export default function LeadDetailPage() {
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <StatusPill status={l.status} />
+              <SiteTypeBadge type={l.siteType} />
               {l.siteDown && <span className="font-medium text-critical">Website down</span>}
               {l.leadScore !== undefined && <span>Lead score {l.leadScore}/100</span>}
             </div>

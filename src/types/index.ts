@@ -48,6 +48,10 @@ export interface Lead {
   ownerTitle?: string;
   apps?: LeadApp[];
   contactsStatus?: ContactsStatus;
+  /** What kind of website, decided when contacts are found ('' = not known yet) */
+  siteType?: SiteType | '';
+  siteTypeReasons?: string[];
+  sitePages?: number;
   contactsCheckedAt?: string;
   address: string;
   country: string;
@@ -315,9 +319,17 @@ export interface LeadApp {
   complaints?: { topic: string; count: number; quote: string }[];
   designIssues?: { severity: Severity; text: string }[];
   feedbackSummary?: string;
+  /** What the app offers, from its store description */
+  features?: { name: string; note?: string }[];
+  /** The store's "What's new" text for the latest version */
+  whatsNew?: string;
+  /** The owner confirmed this app found by name */
+  confirmedByUser?: boolean;
   rating?: number;
   ratingCount?: number;
   lastUpdated?: string;
+  /** First published in the store */
+  releasedAt?: string;
   version?: string;
   available: boolean;
   problems: { severity: Severity; text: string }[];
@@ -325,6 +337,8 @@ export interface LeadApp {
 }
 
 export type ContactsStatus = '' | 'running' | 'done' | 'failed';
+
+export type SiteType = 'landing' | 'app_landing' | 'website' | 'webapp';
 
 export interface ContactsResult {
   candidates: ContactCandidate[];

@@ -10,6 +10,7 @@ export interface LeadFilters {
   healthMin?: number;
   healthMax?: number;
   hasEmail?: boolean;
+  siteType?: string;
   sort: string;
   order: 'asc' | 'desc';
   page: number;
