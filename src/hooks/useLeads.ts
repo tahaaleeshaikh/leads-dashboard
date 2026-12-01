@@ -11,6 +11,8 @@ export function useLeads(filters: LeadFilters) {
     queryKey: ['leads', filters],
     queryFn: ({ signal }) => leadsApi.list(filters, signal),
     placeholderData: keepPreviousData,
+    // New leads get their contact details in the background: refresh until every row on screen is done.
+    refetchInterval: (q) => (q.state.data?.data.some(contactsPending) ? 5_000 : false),
   });
 }
 
@@ -19,7 +21,7 @@ export function useLeadOptions() {
 }
 
 /** A new lead's contact details are found in the background (about half a minute); poll until that finishes. */
-function contactsPending(lead: Lead | undefined): boolean {
+export function contactsPending(lead: Lead | undefined): boolean {
   if (!lead) return false;
   if (lead.contactsStatus === 'running') return true;
   return !lead.contactsStatus && Date.now() - new Date(lead.createdAt).getTime() < 3 * 60_000;

@@ -15,7 +15,7 @@ import { Field, Input, Select } from '@/components/ui/input';
 import { Card, CheckboxCell, Checkbox, Skeleton } from '@/components/ui/primitives';
 import { Table, TBody, TD, TH, THead, TR } from '@/components/ui/table';
 import { useDebounce } from '@/hooks/useDebounce';
-import { useBulkLeads, useLeadOptions, useLeads } from '@/hooks/useLeads';
+import { contactsPending, useBulkLeads, useLeadOptions, useLeads } from '@/hooks/useLeads';
 import { LEAD_STATUSES } from '@/lib/constants';
 import { hostname, plural, timeAgo } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -492,7 +492,7 @@ function ReachIcons({ lead }: { lead: Lead }) {
     { on: socials > 0, Icon: Share2, label: socials ? plural(socials, 'social profile') : '' },
     { on: (lead.apps?.length ?? 0) > 0, Icon: Smartphone, label: lead.apps?.length ? plural(lead.apps.length, 'app') : '' },
   ].filter((i) => i.on);
-  if (items.length === 0) return <span className="text-muted-foreground">{lead.contactsStatus === 'running' ? 'Checking...' : '—'}</span>;
+  if (items.length === 0) return <span className="text-muted-foreground">{contactsPending(lead) ? 'Checking...' : '—'}</span>;
   return (
     <ul className="flex items-center gap-1.5" aria-label="Contact details found">
       {items.map(({ Icon, label }) => (
