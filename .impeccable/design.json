@@ -1,0 +1,747 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T16:53:59.171348+00:00",
+  "title": "Design System: LeadScope",
+  "extensions": {
+    "colorMeta": {
+      "brand-amber": {
+        "role": "primary",
+        "displayName": "Signal Amber",
+        "canonical": "oklch(76.9% 0.165 70.1)",
+        "tonalRamp": [
+          "#1b0400",
+          "#3e1800",
+          "#643100",
+          "#8d4b00",
+          "#b86700",
+          "#d68c20",
+          "#f4b76c",
+          "#ffe5ae"
+        ]
+      },
+      "brand-ink": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "canonical": "oklch(19.5% 0.028 76.2)",
+        "tonalRamp": [
+          "#0e0b06",
+          "#28231c",
+          "#463f34",
+          "#655c4f",
+          "#877b6b",
+          "#a79d8e",
+          "#ccc3b6",
+          "#f4ede4"
+        ]
+      },
+      "brand-mark-light": {
+        "role": "primary",
+        "displayName": "Deep Amber Mark",
+        "canonical": "color-mix(in srgb, var(--brand) 62%, #3b1d00)",
+        "tonalRamp": [
+          "#180600",
+          "#391c00",
+          "#5d3500",
+          "#845000",
+          "#ad6d0c",
+          "#cb914d",
+          "#ebba84",
+          "#ffe7be"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Amber Wash",
+        "canonical": "color-mix(in srgb, var(--brand) 20%, transparent)",
+        "tonalRamp": [
+          "#1b0400",
+          "#3e1800",
+          "#643100",
+          "#8d4b00",
+          "#b86700",
+          "#d68c20",
+          "#f4b76c",
+          "#ffe5ae"
+        ]
+      },
+      "aura-cyan-light": {
+        "role": "secondary",
+        "displayName": "Counter Cyan (light)",
+        "canonical": "oklch(75.4% 0.139 232.7)",
+        "tonalRamp": [
+          "#000e1e",
+          "#002942",
+          "#00476a",
+          "#006794",
+          "#0089c0",
+          "#40abdd",
+          "#80cff9",
+          "#bdf8ff"
+        ]
+      },
+      "aura-cyan-dark": {
+        "role": "secondary",
+        "displayName": "Counter Cyan (dark)",
+        "canonical": "oklch(68.5% 0.148 237.3)",
+        "tonalRamp": [
+          "#000d20",
+          "#002846",
+          "#00456e",
+          "#00659a",
+          "#0087c8",
+          "#40a9e4",
+          "#7fceff",
+          "#bdf7ff"
+        ]
+      },
+      "aura-critical": {
+        "role": "tertiary",
+        "displayName": "Critical Aura",
+        "canonical": "oklch(71.1% 0.166 22.2)",
+        "tonalRamp": [
+          "#200001",
+          "#46090e",
+          "#701e22",
+          "#9d3438",
+          "#cc4b4f",
+          "#ea7675",
+          "#ffa5a1",
+          "#ffd8d4"
+        ]
+      },
+      "aura-warning": {
+        "role": "tertiary",
+        "displayName": "Warning Aura",
+        "canonical": "oklch(75.8% 0.159 55.9)",
+        "tonalRamp": [
+          "#1d0200",
+          "#411400",
+          "#692b00",
+          "#944400",
+          "#c15e00",
+          "#de853f",
+          "#fcb17b",
+          "#ffe1b8"
+        ]
+      },
+      "aura-success": {
+        "role": "tertiary",
+        "displayName": "Success Aura",
+        "canonical": "oklch(80.0% 0.182 151.7)",
+        "tonalRamp": [
+          "#001200",
+          "#003006",
+          "#005118",
+          "#00742c",
+          "#009941",
+          "#3eb96b",
+          "#80dc9a",
+          "#beffce"
+        ]
+      },
+      "porcelain-ground": {
+        "role": "neutral",
+        "displayName": "Cool Porcelain",
+        "canonical": "oklch(95.5% 0.008 271.3)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232426",
+          "#3e4043",
+          "#5c5d62",
+          "#7b7d82",
+          "#9d9ea3",
+          "#c2c4c8",
+          "#edeef1"
+        ]
+      },
+      "ink-ground": {
+        "role": "neutral",
+        "displayName": "Deep Ink",
+        "canonical": "oklch(13.6% 0.012 274.6)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232427",
+          "#3e3f44",
+          "#5c5d63",
+          "#7b7d84",
+          "#9c9ea5",
+          "#c2c4c9",
+          "#edeef3"
+        ]
+      },
+      "surface-light": {
+        "role": "neutral",
+        "displayName": "Surface (light)",
+        "canonical": "rgb(255 255 255 / 0.62)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "surface-strong-light": {
+        "role": "neutral",
+        "displayName": "Surface Strong (light)",
+        "canonical": "rgb(255 255 255 / 0.82)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark)",
+        "canonical": "rgb(18 19 28 / 0.5)",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#232429",
+          "#3e3f47",
+          "#5c5d66",
+          "#7b7c88",
+          "#9c9ea8",
+          "#c2c3cd",
+          "#edeef5"
+        ]
+      },
+      "surface-strong-dark": {
+        "role": "neutral",
+        "displayName": "Surface Strong (dark)",
+        "canonical": "rgb(22 23 33 / 0.86)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#232429",
+          "#3e3f47",
+          "#5b5d67",
+          "#7b7c89",
+          "#9c9da9",
+          "#c2c3cd",
+          "#edeef6"
+        ]
+      },
+      "field-light": {
+        "role": "neutral",
+        "displayName": "Field (light)",
+        "canonical": "rgb(255 255 255 / 0.55)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "field-dark": {
+        "role": "neutral",
+        "displayName": "Field (dark)",
+        "canonical": "rgb(0 0 0 / 0.28)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "Muted (light)",
+        "canonical": "rgb(15 23 42 / 0.05)",
+        "tonalRamp": [
+          "#080b12",
+          "#1f242f",
+          "#39404f",
+          "#555e71",
+          "#727d95",
+          "#949eb5",
+          "#bbc4d7",
+          "#e8effd"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark)",
+        "canonical": "rgb(255 255 255 / 0.06)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "border-light": {
+        "role": "neutral",
+        "displayName": "Border (light)",
+        "canonical": "rgb(15 23 42 / 0.09)",
+        "tonalRamp": [
+          "#080b12",
+          "#1f242f",
+          "#39404f",
+          "#555e71",
+          "#727d95",
+          "#949eb5",
+          "#bbc4d7",
+          "#e8effd"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Border (dark)",
+        "canonical": "rgb(255 255 255 / 0.09)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#7d7d7d",
+          "#9e9e9e",
+          "#c4c4c4",
+          "#eeeeee"
+        ]
+      },
+      "foreground-light": {
+        "role": "neutral",
+        "displayName": "Foreground (light)",
+        "canonical": "oklch(19.7% 0.010 276.5)",
+        "tonalRamp": [
+          "#0b0b0d",
+          "#232427",
+          "#3f3f44",
+          "#5c5d63",
+          "#7b7d83",
+          "#9d9ea4",
+          "#c3c4c9",
+          "#edeef2"
+        ]
+      },
+      "foreground-dark": {
+        "role": "neutral",
+        "displayName": "Foreground (dark)",
+        "canonical": "oklch(97.0% 0.004 271.4)",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242425",
+          "#3f4041",
+          "#5d5d60",
+          "#7c7d80",
+          "#9d9ea1",
+          "#c3c4c6",
+          "#eeeef0"
+        ]
+      },
+      "muted-foreground-light": {
+        "role": "neutral",
+        "displayName": "Muted Foreground (light)",
+        "canonical": "oklch(42.9% 0.022 271.9)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22242a",
+          "#3d3f48",
+          "#5a5d68",
+          "#787d8b",
+          "#9a9eab",
+          "#c0c4cf",
+          "#ebeef7"
+        ]
+      },
+      "muted-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Muted Foreground (dark)",
+        "canonical": "oklch(74.8% 0.021 270.1)",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22242a",
+          "#3d4048",
+          "#5a5d68",
+          "#787d8a",
+          "#9a9eaa",
+          "#c0c4ce",
+          "#ebeef6"
+        ]
+      },
+      "critical-light": {
+        "role": "semantic",
+        "displayName": "Critical (light)",
+        "canonical": "oklch(50.5% 0.190 27.5)",
+        "tonalRamp": [
+          "#230000",
+          "#4b0103",
+          "#761513",
+          "#a52a25",
+          "#d64038",
+          "#f47063",
+          "#ffa193",
+          "#ffd5c9"
+        ]
+      },
+      "critical-dark": {
+        "role": "semantic",
+        "displayName": "Critical (dark)",
+        "canonical": "oklch(71.1% 0.166 22.2)",
+        "tonalRamp": [
+          "#200001",
+          "#46090e",
+          "#701e22",
+          "#9d3438",
+          "#cc4b4f",
+          "#ea7675",
+          "#ffa5a1",
+          "#ffd8d4"
+        ]
+      },
+      "warning-light": {
+        "role": "semantic",
+        "displayName": "Warning (light)",
+        "canonical": "oklch(51.2% 0.134 49.4)",
+        "tonalRamp": [
+          "#1c0300",
+          "#3f1600",
+          "#652e07",
+          "#8e4719",
+          "#ba622b",
+          "#d8885a",
+          "#f7b28d",
+          "#ffe1c5"
+        ]
+      },
+      "warning-dark": {
+        "role": "semantic",
+        "displayName": "Warning (dark)",
+        "canonical": "oklch(83.7% 0.164 84.4)",
+        "tonalRamp": [
+          "#170700",
+          "#381e00",
+          "#5b3800",
+          "#815400",
+          "#a97100",
+          "#c79506",
+          "#e7be67",
+          "#ffeaab"
+        ]
+      },
+      "info-light": {
+        "role": "semantic",
+        "displayName": "Info (light)",
+        "canonical": "oklch(48.8% 0.217 264.4)",
+        "tonalRamp": [
+          "#00042f",
+          "#051b5c",
+          "#15368e",
+          "#2752c2",
+          "#3a70fa",
+          "#6297ff",
+          "#92c1ff",
+          "#c8eeff"
+        ]
+      },
+      "info-dark": {
+        "role": "semantic",
+        "displayName": "Info (dark)",
+        "canonical": "oklch(71.4% 0.143 254.6)",
+        "tonalRamp": [
+          "#000a22",
+          "#032449",
+          "#144073",
+          "#275ea0",
+          "#3b7ecf",
+          "#66a1ea",
+          "#97c8ff",
+          "#ccf2ff"
+        ]
+      },
+      "success-light": {
+        "role": "semantic",
+        "displayName": "Success (light)",
+        "canonical": "oklch(52.7% 0.137 150.1)",
+        "tonalRamp": [
+          "#001101",
+          "#002d0e",
+          "#0a4d23",
+          "#1e6f39",
+          "#329350",
+          "#64b376",
+          "#96d6a3",
+          "#ccfdd5"
+        ]
+      },
+      "success-dark": {
+        "role": "semantic",
+        "displayName": "Success (dark)",
+        "canonical": "oklch(80.0% 0.182 151.7)",
+        "tonalRamp": [
+          "#001200",
+          "#003006",
+          "#005118",
+          "#00742c",
+          "#009941",
+          "#3eb96b",
+          "#80dc9a",
+          "#beffce"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Declared in the scale, not yet used by any shipped screen. Reserve for a single hero number if one is ever needed."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles (h1), large gauge numbers."
+      },
+      "title-large": {
+        "displayName": "Title Large",
+        "purpose": "Auth page titles, medium gauge numbers."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, dialog titles, brand name."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "The default for everything: table cells, nav, buttons, inputs, descriptions. Weight 400 or 500."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers, badges, hints, validation messages, keyboard hints. Sentence case, no tracking."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-edge",
+        "value": "inset 0 1px 0 var(--glass-edge)",
+        "purpose": "Lit top rim on every glass panel and secondary button. --glass-edge is rgb(255 255 255 / 0.85) light, rgb(255 255 255 / 0.2) dark."
+      },
+      {
+        "name": "panel-light",
+        "value": "0 1px 2px rgb(15 23 42 / 0.04), 0 8px 28px -6px rgb(30 34 60 / 0.14)",
+        "purpose": "Resting glass panels on porcelain (--glass-shadow, light)."
+      },
+      {
+        "name": "panel-dark",
+        "value": "0 1px 2px rgb(0 0 0 / 0.3), 0 12px 36px -8px rgb(0 0 0 / 0.55)",
+        "purpose": "Resting glass panels on ink (--glass-shadow, dark)."
+      },
+      {
+        "name": "float",
+        "value": "0 18px 48px -12px rgb(0 0 0 / 0.35)",
+        "purpose": "glass-strong popovers, dialogs and listboxes."
+      },
+      {
+        "name": "recess",
+        "value": "inset 0 1px 2px rgb(0 0 0 / 0.06)",
+        "purpose": "Inputs, selects and textareas."
+      }
+    ],
+    "materials": [
+      {
+        "name": "glass",
+        "value": "background: var(--surface); backdrop-filter: blur(22px) saturate(165%); box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow)",
+        "purpose": "Cards, sidebar, top bar, table wrapper, empty states."
+      },
+      {
+        "name": "glass-strong",
+        "value": "background: var(--surface-strong); backdrop-filter: blur(28px) saturate(170%); box-shadow: inset 0 1px 0 var(--glass-edge), 0 18px 48px -12px rgb(0 0 0 / 0.35)",
+        "purpose": "Menus, dialogs, combobox lists: anything floating over other glass."
+      },
+      {
+        "name": "aura",
+        "value": "fixed body::before: radial fields of brand (30% 6%), --aura-state (96% 96%), --aura-counter (86% 14%), wide --aura-counter wash (55% 58%), small brand (4% 80%) over --background; --aura-strength 42% light / 58% dark",
+        "purpose": "The living colour field behind all glass."
+      }
+    ],
+    "motion": [
+      {
+        "name": "aura-shift",
+        "value": "--aura-state 900ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Health aura easing when a lead page opens or closes (registered @property)."
+      },
+      {
+        "name": "state-colors",
+        "value": "transition-colors (150ms default)",
+        "purpose": "Buttons, inputs, table rows."
+      },
+      {
+        "name": "skeleton",
+        "value": "opacity 1 to 0.45, 1.5s ease-in-out infinite",
+        "purpose": "Loading placeholders."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all durations 0.01ms",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one amber action on a view.",
+      "html": "<button class=\"ds-btn-primary\">Audit lead</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: none; border-radius: 6px; background: var(--brand, #f59e0b); color: var(--brand-foreground, #1c1306); font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-btn-primary:hover { background: color-mix(in srgb, var(--brand, #f59e0b) 88%, black); } .ds-btn-primary:focus-visible { outline: 2px solid var(--ring, #ae6d07); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.5; pointer-events: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Glass button with the lit top edge.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border: 1px solid var(--border, rgb(15 23 42 / 0.09)); border-radius: 6px; background: var(--surface, rgb(255 255 255 / 0.62)); color: var(--foreground, #14151a); box-shadow: inset 0 1px 0 var(--glass-edge, rgb(255 255 255 / 0.85)); font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-btn-secondary:hover { background: var(--surface-strong, rgb(255 255 255 / 0.82)); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--ring, #ae6d07); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Icon Button",
+      "kind": "button",
+      "refersTo": "button-ghost-hover",
+      "description": "Top-bar icon actions.",
+      "html": "<button class=\"ds-btn-ghost\" aria-label=\"Notifications\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/></svg></button>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: none; border-radius: 6px; background: transparent; color: var(--foreground, #14151a); cursor: pointer; transition: background-color 150ms; } .ds-btn-ghost:hover { background: var(--muted, rgb(15 23 42 / 0.05)); } .ds-btn-ghost:focus-visible { outline: 2px solid var(--ring, #ae6d07); outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive confirmation.",
+      "html": "<button class=\"ds-btn-danger\">Delete lead</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; height: 36px; padding: 0 16px; border: 1px solid var(--critical, #b91c1c); border-radius: 6px; background: transparent; color: var(--critical, #b91c1c); font: 500 14px/20px Inter, system-ui, sans-serif; cursor: pointer; transition: background-color 150ms; } .ds-btn-danger:hover { background: var(--critical-soft, rgb(220 38 38 / 0.1)); } .ds-btn-danger:focus-visible { outline: 2px solid var(--ring, #ae6d07); outline-offset: 2px; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Recessed field, no blur of its own.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">City</span><input class=\"ds-input\" placeholder=\"e.g. Leeds\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font: 500 14px/20px Inter, system-ui, sans-serif; color: var(--foreground, #14151a); } .ds-input { height: 36px; padding: 0 12px; border: 1px solid var(--border, rgb(15 23 42 / 0.09)); border-radius: 6px; background: var(--field, rgb(255 255 255 / 0.55)); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.06); color: var(--foreground, #14151a); font: 400 14px/20px Inter, system-ui, sans-serif; transition: border-color 150ms; } .ds-input::placeholder { color: var(--muted-foreground, #4b4f5c); } .ds-input:hover { border-color: color-mix(in srgb, var(--foreground, #14151a) 22%, transparent); } .ds-input:focus-visible { outline: 2px solid var(--ring, #ae6d07); outline-offset: 2px; }"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The standard frosted panel.",
+      "html": "<div class=\"ds-card\"><h2 class=\"ds-card-title\">Leads this week</h2><p class=\"ds-card-desc\">Saved from Lead Finder</p><p class=\"ds-card-num\">24</p></div>",
+      "css": ".ds-card { padding: 24px; border: 1px solid var(--border, rgb(15 23 42 / 0.09)); border-radius: 12px; background: var(--surface, rgb(255 255 255 / 0.62)); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: inset 0 1px 0 var(--glass-edge, rgb(255 255 255 / 0.85)), var(--glass-shadow, 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 28px -6px rgb(30 34 60 / 0.14)); font-family: Inter, system-ui, sans-serif; font-variant-numeric: tabular-nums; color: var(--foreground, #14151a); } .ds-card-title { margin: 0; font: 600 16px/24px Inter, system-ui, sans-serif; } .ds-card-desc { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--muted-foreground, #4b4f5c); } .ds-card-num { margin: 16px 0 0; font: 600 24px/32px Inter, system-ui, sans-serif; }"
+    },
+    {
+      "name": "Severity Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Always icon plus label.",
+      "html": "<span class=\"ds-badge ds-badge-critical\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2\"/><line x1=\"12\" y1=\"8\" x2=\"12\" y2=\"12\"/><line x1=\"12\" y1=\"16\" x2=\"12.01\" y2=\"16\"/></svg>Critical</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border: 1px solid; border-radius: 9999px; font: 500 12px/16px Inter, system-ui, sans-serif; white-space: nowrap; } .ds-badge-critical { color: var(--critical, #b91c1c); background: var(--critical-soft, rgb(220 38 38 / 0.1)); border-color: color-mix(in srgb, var(--critical, #b91c1c) 30%, transparent); }"
+    },
+    {
+      "name": "Sidebar Nav",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Glass rail links; active on amber wash.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\">Dashboard</a><a class=\"ds-nav-item\" href=\"#\">Lead Finder</a><a class=\"ds-nav-item\" href=\"#\">Leads</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 4px; width: 216px; padding: 12px; border: 1px solid var(--border, rgb(15 23 42 / 0.09)); border-radius: 12px; background: var(--surface, rgb(255 255 255 / 0.62)); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: inset 0 1px 0 var(--glass-edge, rgb(255 255 255 / 0.85)); } .ds-nav-item { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 6px; font: 500 14px/20px Inter, system-ui, sans-serif; color: var(--muted-foreground, #4b4f5c); text-decoration: none; } .ds-nav-item:hover { background: var(--muted, rgb(15 23 42 / 0.05)); color: var(--foreground, #14151a); } .ds-nav-item.is-active { background: var(--brand-soft, color-mix(in srgb, #f59e0b 20%, transparent)); color: var(--foreground, #14151a); } .ds-nav-item:focus-visible { outline: 2px solid var(--ring, #ae6d07); outline-offset: 2px; }"
+    },
+    {
+      "name": "Health Aura",
+      "kind": "custom",
+      "refersTo": "aura-critical",
+      "description": "Signature: the colour field behind the glass takes a lead's health.",
+      "html": "<div class=\"ds-aura\"><div class=\"ds-card-mini\">Health 42 / 100, poor</div></div>",
+      "css": ".ds-aura { position: relative; height: 180px; padding: 24px; border-radius: 12px; background: radial-gradient(60% 70% at 30% 6%, color-mix(in srgb, #f59e0b 42%, transparent), transparent 72%), radial-gradient(70% 80% at 96% 96%, color-mix(in srgb, #f87171 42%, transparent), transparent 72%), radial-gradient(50% 60% at 86% 14%, color-mix(in srgb, #38bdf8 29%, transparent), transparent 72%), #eef0f6; } .ds-card-mini { display: inline-block; padding: 16px; border: 1px solid rgb(15 23 42 / 0.09); border-radius: 12px; background: rgb(255 255 255 / 0.62); -webkit-backdrop-filter: blur(22px) saturate(165%); backdrop-filter: blur(22px) saturate(165%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.85); font: 500 14px/20px Inter, system-ui, sans-serif; color: #14151a; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Weather Glass",
+    "overview": "LeadScope is a working instrument for one person at a desk: frosted panels float over a fixed, softly lit colour field, and the field reads like a barometer. At rest it holds the brand amber top-left and a cool cyan counter-hue on the right; open a lead and the lower-right field eases to that lead's health (red, orange or green). The glass is the shell, never the content: every table, number and paragraph sits on a panel opaque enough to read at a glance.\n\nDensity is Operate-mode: 14px body, compact 36px desktop controls (44px on touch), rounded-xl panels in a fixed sidebar plus sticky top bar layout. Light (cool porcelain) and dark (deep ink) are equally first-class; every token has a value for both. People who ask for reduced transparency, and browsers without backdrop-filter, get solid panels with the same layout.\n\nThe world refuses the flat grey admin panel with one accent, and refuses glass as decoration on data.",
+    "keyCharacteristics": [
+      "Fixed radial colour field (the aura) behind everything; content scrolls over it so the blur reads.",
+      "Translucent panels with 22px blur, 165% saturation, a 1px light top edge and a soft offset shadow.",
+      "One accent, amber by default and user-configurable; semantic colours only for severity and state.",
+      "Inter throughout, tabular numerals everywhere, six sizes only.",
+      "Signature move: the health aura on a lead's page."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Amber (or the user's chosen brand) is the only decorative hue on UI elements. Cyan lives only in the field; severity colours appear only where they mean something.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Severity and status colour is always paired with an icon and a text label (badges) or a number plus an accessible name (gauges, score bars).",
+        "section": "colors"
+      },
+      {
+        "name": "The Mark Versus Text Rule",
+        "body": "Non-text amber marks use the brand-mark token, never raw brand, so they keep 3:1 on the light ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Six Sizes Rule",
+        "body": "Only 12, 14, 16, 20, 24 and 32px exist. No 18px, no 36px+.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "`font-variant-numeric: tabular-nums` is global; never switch it off for data.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Glass Rule",
+        "body": "Text and data only ever sit on surface, surface-strong or field fills that keep 4.5:1; the colour field never shows through text at full strength.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Solid Fallback Rule",
+        "body": "Under `prefers-reduced-transparency: reduce` surfaces become solid (#ffffff / #15161e), and without backdrop-filter support they go near-opaque. New panels must use the surface tokens so they inherit this.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** build every new panel from the glass surface tokens (surface, surface-strong, field) so reduced-transparency and no-blur fallbacks apply automatically.",
+      "**Do** use glass-strong (surface-strong, 28px blur, float shadow) for anything that overlaps another panel.",
+      "**Do** use brand-mark, not brand, for non-text amber marks and keep text on amber in brand-foreground.",
+      "**Do** pair every severity colour with an icon and a label, or a number and an accessible name.",
+      "**Do** keep sizes to 12/14/16/20/24/32px and numbers tabular.",
+      "**Do** give every token a light and a dark value; both themes ship together."
+    ],
+    "donts": [
+      "**Don't** put text or data directly on the colour field or on a fill thinner than the surface token.",
+      "**Don't** hard-code the accent: read `--brand` so the Settings colour applies.",
+      "**Don't** use the vivid aura hues for text, or the darkened severity text tones in the field.",
+      "**Don't** add a second accent hue to UI elements; cyan belongs to the field only.",
+      "**Don't** change the sidebar plus top bar layout or navigation model when restyling."
+    ]
+  }
+}

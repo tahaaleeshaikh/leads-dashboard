@@ -81,7 +81,8 @@ function GlobalSearch() {
   return (
     <form role="search" onSubmit={submit} className="relative min-w-0 flex-1 sm:max-w-md">
       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-      <Input id="global-search" type="search" aria-label="Search leads" placeholder="Search leads (press / to focus)" className="pl-10" value={q} onChange={(e) => setQ(e.target.value)} />
+      <Input id="global-search" type="search" aria-label="Search leads" placeholder="Search leads" className="pl-10 sm:pr-24" value={q} onChange={(e) => setQ(e.target.value)} />
+      <kbd aria-hidden className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 text-xs text-muted-foreground sm:inline">press /</kbd>
     </form>
   );
 }
@@ -197,12 +198,12 @@ export function AppShell() {
   useThemeEffects();
 
   return (
-    <div className="min-h-dvh bg-background">
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2">
+    <div className="min-h-dvh">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface-strong focus:px-3 focus:py-2">
         Skip to content
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col gap-4 border-r bg-surface p-3 md:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col gap-4 border-r glass p-3 md:flex">
         <Brand />
         <NavLinks />
         <div className="mt-auto">
@@ -211,7 +212,7 @@ export function AppShell() {
       </aside>
 
       <div className="md:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b bg-surface px-4">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-2 border-b glass px-4">
           <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
             <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
               <Menu className="size-4" aria-hidden />

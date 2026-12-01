@@ -87,7 +87,7 @@ export function Combobox({ id, value, onChange, options, placeholder, allowCusto
         {...aria}
       />
       {open && filtered.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute z-40 mt-1 max-h-60 w-full overflow-auto rounded-lg border bg-surface p-1 shadow-lg">
+        <ul id={listId} role="listbox" className="absolute z-40 mt-1 max-h-60 w-full overflow-auto rounded-xl border glass-strong p-1">
           {filtered.map((o, i) => (
             <li
               key={o}

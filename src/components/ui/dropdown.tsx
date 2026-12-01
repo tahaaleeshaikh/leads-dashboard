@@ -15,7 +15,7 @@ export const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownPrimitive.
         ref={ref}
         sideOffset={sideOffset}
         align={align}
-        className={cn('z-50 min-w-48 max-w-[calc(100vw-1rem)] rounded-lg border bg-surface p-1 shadow-lg', className)}
+        className={cn('z-50 min-w-48 max-w-[calc(100vw-1rem)] rounded-xl border glass-strong p-1', className)}
         {...props}
       />
     </DropdownPrimitive.Portal>

@@ -74,7 +74,7 @@ function Overview({ data }: { data: DashboardOverview }) {
                       labelFormatter={(v) => shortDate(String(v))}
                       formatter={(v) => [String(v), 'Leads']}
                     />
-                    <Bar dataKey="count" fill="var(--brand)" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="count" fill="var(--brand-mark)" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -103,7 +103,7 @@ function Overview({ data }: { data: DashboardOverview }) {
                       <span className="text-xs text-muted-foreground">{CATEGORY_LABEL[t.category]}</span>
                     </div>
                     <div className="h-1 overflow-hidden rounded-full bg-muted" aria-hidden>
-                      <div className="h-full rounded-full bg-brand" style={{ width: `${(t.leads / maxIssue) * 100}%` }} />
+                      <div className="h-full rounded-full bg-brand-mark" style={{ width: `${(t.leads / maxIssue) * 100}%` }} />
                     </div>
                   </li>
                 ))}

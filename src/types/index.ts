@@ -101,7 +101,8 @@ export interface SearchInput {
   country: string;
   city: string;
   niche: string;
-  count: 10 | 20 | 50;
+  /** 5 to 40, in steps of 5 (older searches may have 50) */
+  count: number;
   filters: SearchFilters;
 }
 
@@ -305,7 +306,15 @@ export interface LeadApp {
   store: 'apple' | 'google';
   appId: string;
   url: string;
+  /** linked = the website links to it; confirmed = developer is the business; possible = only the name matches */
+  match?: 'linked' | 'confirmed' | 'possible';
   name: string;
+  developer?: string;
+  supportEmail?: string;
+  reviewsRead?: number;
+  complaints?: { topic: string; count: number; quote: string }[];
+  designIssues?: { severity: Severity; text: string }[];
+  feedbackSummary?: string;
   rating?: number;
   ratingCount?: number;
   lastUpdated?: string;

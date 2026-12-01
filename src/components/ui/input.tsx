@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from '@/lib/utils';
 
 const control =
-  'w-full rounded-md border bg-surface px-3 text-sm text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-critical';
+  'w-full rounded-md border bg-field px-3 shadow-[inset_0_1px_2px_rgb(0_0_0/0.06)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_22%,transparent)] text-sm text-foreground placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-60 aria-[invalid=true]:border-critical';
 
 export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(function Input({ className, ...props }, ref) {
   return <input ref={ref} className={cn(control, 'h-11 sm:h-9', className)} {...props} />;

@@ -17,7 +17,7 @@ const urlOrEmpty = z.string().trim().max(500).refine((v) => v === '' || /^https?
 const profileSchema = z.object({
   agencyName: z.string().trim().max(120, 'Use at most 120 characters'),
   logoUrl: urlOrEmpty,
-  brandColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a colour like #4f46e5'),
+  brandColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a colour like #f59e0b'),
   website: urlOrEmpty,
   address: z.string().trim().max(300, 'Use at most 300 characters'),
   contactEmail: z.union([z.email('Enter a valid email address'), z.literal('')]),
@@ -51,7 +51,7 @@ export default function SettingsPage() {
   const profile = useForm<ProfileValues>({
     resolver: zodResolver(profileSchema),
     mode: 'onChange',
-    defaultValues: { agencyName: '', logoUrl: '', brandColor: '#4f46e5', website: '', address: '', contactEmail: '', contactPhone: '', services: '', signature: '' },
+    defaultValues: { agencyName: '', logoUrl: '', brandColor: '#f59e0b', website: '', address: '', contactEmail: '', contactPhone: '', services: '', signature: '' },
   });
   const budget = useForm<BudgetValues>({ resolver: zodResolver(budgetSchema), mode: 'onChange', defaultValues: { monthlyBudget: '' } });
 
@@ -114,7 +114,7 @@ export default function SettingsPage() {
                       <input
                         type="color"
                         aria-label="Pick brand colour"
-                        value={/^#[0-9a-f]{6}$/i.test(color) ? color : '#4f46e5'}
+                        value={/^#[0-9a-f]{6}$/i.test(color) ? color : '#f59e0b'}
                         onChange={(e) => profile.setValue('brandColor', e.target.value, { shouldDirty: true, shouldValidate: true })}
                         className="h-11 w-14 cursor-pointer rounded-md border bg-surface p-1 sm:h-9"
                       />

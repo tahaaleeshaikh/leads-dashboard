@@ -19,6 +19,7 @@ import { plural, timeAgo, usd } from '@/lib/format';
 import type { Search, SearchInput } from '@/types';
 
 const COUNTRIES = countryNames();
+const COUNT_OPTIONS = ['5', '10', '15', '20', '25', '30', '35', '40'] as const;
 
 const ratingField = z
   .string()
@@ -30,7 +31,7 @@ const formSchema = z
     country: z.string().trim().min(1, 'Choose a country').refine((v) => COUNTRIES.includes(v), 'Choose a country from the list'),
     city: z.string().trim().min(1, 'Enter a city').max(100),
     niche: z.string().trim().min(2, 'Enter a niche, for example dentist').max(100),
-    count: z.enum(['10', '20', '50']),
+    count: z.enum(COUNT_OPTIONS),
     mustHaveWebsite: z.boolean(),
     excludeContacted: z.boolean(),
     excludeDuplicates: z.boolean(),
@@ -61,7 +62,7 @@ function toSearchInput(v: FormOutput): SearchInput {
     country: v.country,
     city: v.city,
     niche: v.niche,
-    count: Number(v.count) as 10 | 20 | 50,
+    count: Number(v.count),
     filters: {
       mustHaveWebsite: v.mustHaveWebsite,
       excludeContacted: v.excludeContacted,
@@ -77,7 +78,8 @@ function fromSearch(s: Pick<Search, 'country' | 'city' | 'niche' | 'count' | 'fi
     country: s.country,
     city: s.city,
     niche: s.niche,
-    count: String(s.count) as '10' | '20' | '50',
+    // Searches saved before the 5-40 options may ask for 50: re-run them with the highest option.
+    count: String(Math.min(40, Math.max(5, Math.round(s.count / 5) * 5))) as (typeof COUNT_OPTIONS)[number],
     mustHaveWebsite: s.filters.mustHaveWebsite,
     excludeContacted: s.filters.excludeContacted,
     excludeDuplicates: s.filters.excludeDuplicates,
@@ -206,9 +208,11 @@ export default function FinderPage() {
                 <Field label="Number of leads" error={errors.count?.message}>
                   {(a) => (
                     <Select {...a} {...register('count')}>
-                      <option value="10">10 leads</option>
-                      <option value="20">20 leads</option>
-                      <option value="50">50 leads</option>
+                      {COUNT_OPTIONS.map((n) => (
+                        <option key={n} value={n}>
+                          {n} leads
+                        </option>
+                      ))}
                     </Select>
                   )}
                 </Field>
@@ -333,9 +337,14 @@ export default function FinderPage() {
               </h2>
               <p className="text-sm text-muted-foreground">
                 {plural(results.length, 'business', 'businesses')} ·{' '}
-                {result.data.fromCache ? 'served from cache (free)' : `${plural(result.data.apiRequests, 'Google request')}, about ${usd(result.data.cost)}`}
+                {result.data.fromCache ? 'served from cache (free)' : `${plural(result.data.apiRequests, 'search request')}, about ${usd(result.data.cost)}`}
               </p>
             </div>
+            {results.length < result.data.count && (
+              <p className="rounded-md border border-warning/30 bg-warning-soft px-3 py-2 text-sm text-foreground">
+                Only {results.length} of the {result.data.count} leads you asked for matched in {result.data.city}. Try a nearby city, a broader niche, or relax the filters.
+              </p>
+            )}
             <SearchResults
               results={results}
               selected={selected}

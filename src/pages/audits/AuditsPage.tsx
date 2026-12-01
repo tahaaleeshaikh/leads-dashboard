@@ -94,7 +94,7 @@ export default function AuditsPage() {
               setFilter(f.value);
               setPage(1);
             }}
-            className={cn('-mb-px h-11 shrink-0 border-b-2 px-3 text-sm font-medium', filter === f.value ? 'border-brand text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground')}
+            className={cn('-mb-px h-11 shrink-0 border-b-2 px-3 text-sm font-medium', filter === f.value ? 'border-brand-mark text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground')}
           >
             {f.label}
           </button>

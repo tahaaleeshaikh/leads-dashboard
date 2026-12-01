@@ -1,8 +1,9 @@
 import { ArrowLeft, ExternalLink, Play, SearchX } from 'lucide-react';
+import { useEffect } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ApiError } from '@/api/client';
 import { StatusPill } from '@/components/shared/badges';
-import { ScoreGauge } from '@/components/shared/score-gauge';
+import { ScoreGauge, scoreTone } from '@/components/shared/score-gauge';
 import { EmptyState, ErrorState } from '@/components/shared/states';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/primitives';
@@ -33,6 +34,15 @@ export default function LeadDetailPage() {
   const lead = useLead(id);
   const audits = useLeadAudits(id);
   const start = useStartAudit();
+
+  // Health aura: the colour field behind the glass takes this lead's health while its page is open.
+  const health = lead.data?.healthScore;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (health === undefined) root.style.removeProperty('--aura-state');
+    else root.style.setProperty('--aura-state', `var(--aura-${scoreTone(health)})`);
+    return () => void root.style.removeProperty('--aura-state');
+  }, [health]);
 
   const requested = params.get('tab');
   const tab: TabValue = TABS.some((t) => t.value === requested) ? (requested as TabValue) : 'overview';

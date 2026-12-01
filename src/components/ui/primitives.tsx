@@ -4,7 +4,7 @@ import { forwardRef, type HTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('rounded-lg border bg-surface', className)} {...props} />;
+  return <div className={cn('glass rounded-xl border', className)} {...props} />;
 }
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return <div className={cn('flex flex-col gap-1 p-4 pb-0 sm:p-6 sm:pb-0', className)} {...props} />;
@@ -61,7 +61,7 @@ export function ProgressBar({ value, label, className }: { value: number; label?
       aria-label={label ?? 'Progress'}
       className={cn('h-2 w-full overflow-hidden rounded-full bg-muted', className)}
     >
-      <div className="h-full rounded-full bg-brand transition-[width] duration-300" style={{ width: `${v}%` }} />
+      <div className="h-full rounded-full bg-brand-mark transition-[width] duration-300" style={{ width: `${v}%` }} />
     </div>
   );
 }

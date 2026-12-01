@@ -23,10 +23,10 @@ export function DialogContent({ title, description, children, className, side = 
       <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/50" />
       <DialogPrimitive.Content
         className={cn(
-          'fixed z-50 flex max-h-[90dvh] flex-col gap-4 overflow-y-auto border bg-surface p-4 shadow-lg sm:p-6',
+          'fixed z-50 flex max-h-[90dvh] flex-col gap-4 overflow-y-auto border glass-strong p-4 sm:p-6',
           side === 'center'
-            ? 'left-1/2 top-1/2 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-lg'
-            : 'inset-y-0 left-0 w-72 max-w-[85vw] max-h-none rounded-r-lg',
+            ? 'left-1/2 top-1/2 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl'
+            : 'inset-y-0 left-0 w-72 max-w-[85vw] max-h-none rounded-r-xl',
           className,
         )}
       >

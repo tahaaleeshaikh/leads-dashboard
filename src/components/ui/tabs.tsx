@@ -13,7 +13,7 @@ export const TabsTrigger = forwardRef<HTMLButtonElement, TabsPrimitive.TabsTrigg
     <TabsPrimitive.Trigger
       ref={ref}
       className={cn(
-        '-mb-px h-11 shrink-0 border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:border-brand data-[state=active]:text-foreground',
+        '-mb-px h-11 shrink-0 border-b-2 border-transparent px-3 text-sm font-medium text-muted-foreground hover:text-foreground data-[state=active]:border-brand-mark data-[state=active]:text-foreground',
         className,
       )}
       {...props}

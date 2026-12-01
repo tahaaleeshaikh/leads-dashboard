@@ -6,8 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useUpdateLead } from '@/hooks/useLeads';
 import { useFindContacts } from '@/hooks/useOutreach';
 import { format } from 'date-fns';
-import { number, timeAgo } from '@/lib/format';
-import type { ContactCandidate, Lead, LeadApp, SocialPlatform } from '@/types';
+import { number, plural, timeAgo } from '@/lib/format';
+import type { ContactCandidate, Lead, LeadApp, Severity, SocialPlatform } from '@/types';
 
 const SOCIAL_LABEL: Record<SocialPlatform, string> = {
   facebook: 'Facebook',
@@ -52,6 +52,33 @@ function EmailBadges({ c }: { c: ContactCandidate }) {
   );
 }
 
+const MATCH: Record<NonNullable<LeadApp['match']>, { label: string; cls: string }> = {
+  linked: { label: 'Linked from the website', cls: 'bg-muted text-muted-foreground' },
+  confirmed: { label: 'Developer matches the website', cls: 'border-success/30 bg-success-soft text-success' },
+  possible: { label: 'Found by name, check it is theirs', cls: 'border-warning/30 bg-warning-soft text-warning' },
+};
+
+function MatchBadge({ match }: { match: NonNullable<LeadApp['match']> }) {
+  return <Badge className={MATCH[match].cls}>{MATCH[match].label}</Badge>;
+}
+
+function FindingList({ label, items }: { label: string; items: { severity: Severity; text: string }[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+      <ul className="flex flex-col gap-1.5">
+        {items.map((p) => (
+          <li key={p.text} className="flex flex-wrap items-start gap-2 text-sm">
+            <SeverityBadge severity={p.severity} />
+            <span className="min-w-0 flex-1">{p.text}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function AppRow({ app }: { app: LeadApp }) {
   const store = app.store === 'apple' ? 'App Store' : 'Google Play';
   const unknown = app.available && app.rating === undefined && app.ratingCount === undefined && !app.lastUpdated;
@@ -62,7 +89,10 @@ function AppRow({ app }: { app: LeadApp }) {
           <Smartphone className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
           <div className="min-w-0">
             <p className="break-words text-sm font-medium">{app.name || 'Unnamed app'}</p>
-            <p className="text-xs text-muted-foreground">{store}</p>
+            <p className="text-xs text-muted-foreground">{[store, app.developer && `by ${app.developer}`].filter(Boolean).join(' ')}</p>
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              <MatchBadge match={app.match ?? 'linked'} />
+            </div>
           </div>
         </div>
         <a href={app.url} target="_blank" rel="noopener noreferrer" className={`inline-flex items-center gap-1 text-sm ${linkCls}`}>
@@ -103,17 +133,36 @@ function AppRow({ app }: { app: LeadApp }) {
           )}
         </dl>
       )}
-      {app.problems.length > 0 ? (
-        <ul className="flex flex-col gap-1.5" aria-label={`Problems with ${app.name || 'this app'}`}>
-          {app.problems.map((p) => (
-            <li key={p.text} className="flex flex-wrap items-start gap-2 text-sm">
-              <SeverityBadge severity={p.severity} />
-              <span className="min-w-0 flex-1">{p.text}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        !unknown && <p className="text-xs text-muted-foreground">No app problems found.</p>
+      {app.supportEmail && (
+        <p className="text-sm">
+          <span className="text-muted-foreground">Support email </span>
+          <a href={`mailto:${app.supportEmail}`} className={`[overflow-wrap:anywhere] ${linkCls}`}>
+            {app.supportEmail}
+          </a>
+        </p>
+      )}
+      {app.feedbackSummary && <p className="text-sm">{app.feedbackSummary}</p>}
+      <FindingList label="From the store listing" items={app.problems} />
+      {(app.complaints?.length ?? 0) > 0 && (
+        <div className="flex flex-col gap-1.5">
+          <p className="text-xs font-medium text-muted-foreground">
+            What users complain about, from {plural(app.reviewsRead ?? 0, 'recent review')}
+          </p>
+          <ul className="flex flex-col gap-2">
+            {app.complaints!.map((c) => (
+              <li key={c.topic} className="text-sm">
+                <span className="font-medium">{c.topic}</span> <span className="text-muted-foreground">· {plural(c.count, 'review')}</span>
+                <q className="mt-0.5 block text-muted-foreground [overflow-wrap:anywhere]">{c.quote.replace(/^["“]|["”]$/g, '')}</q>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <FindingList label="Design, from the store screenshots" items={app.designIssues ?? []} />
+      {!unknown && app.available && !app.problems.length && !app.complaints?.length && !app.designIssues?.length && (
+        <p className="text-xs text-muted-foreground">
+          {app.reviewsRead === undefined ? 'No problems in the store listing. User reviews are read when an AI key is set.' : 'No app problems found.'}
+        </p>
       )}
     </li>
   );
@@ -248,7 +297,7 @@ export function ContactCard({ lead }: { lead: Lead }) {
 
           <Section title="Apps">
             {apps.length === 0 ? (
-              <Empty>{checked ? 'The website links to no app in the App Store or Google Play.' : 'Not checked yet.'}</Empty>
+              <Empty>{checked ? 'No app was found in the App Store or Google Play.' : 'Not checked yet.'}</Empty>
             ) : (
               <ul className="flex flex-col gap-3">
                 {apps.map((a) => (

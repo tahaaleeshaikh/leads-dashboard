@@ -4,13 +4,13 @@ import { cn } from '@/lib/utils';
 /** Table with a sticky header. The wrapper scrolls horizontally on narrow screens. */
 export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>) {
   return (
-    <div className="relative max-h-[70dvh] w-full overflow-auto rounded-lg border bg-surface">
+    <div className="glass relative max-h-[70dvh] w-full overflow-auto rounded-xl border">
       <table className={cn('w-full caption-bottom text-sm', className)} {...props} />
     </div>
   );
 }
 export function THead({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn('sticky top-0 z-10 bg-muted [&_tr]:border-b', className)} {...props} />;
+  return <thead className={cn('sticky top-0 z-10 bg-surface-strong [&_tr]:border-b', className)} {...props} />;
 }
 export function TBody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
   return <tbody className={cn('[&_tr:last-child]:border-0', className)} {...props} />;
