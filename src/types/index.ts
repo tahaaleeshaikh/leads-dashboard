@@ -114,6 +114,8 @@ export interface Search extends SearchInput {
   id: string;
   results: Candidate[];
   resultsCount: number;
+  /** Results dropped because their website was a game/casino/spam site or not about the business (new searches only) */
+  rejectedWebsites?: number;
   costEstimate: number;
   cost: number;
   apiRequests: number;

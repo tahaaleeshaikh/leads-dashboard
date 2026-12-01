@@ -340,6 +340,11 @@ export default function FinderPage() {
                 {result.data.fromCache ? 'served from cache (free)' : `${plural(result.data.apiRequests, 'search request')}, about ${usd(result.data.cost)}`}
               </p>
             </div>
+            {(result.data.rejectedWebsites ?? 0) > 0 && (
+              <p className="text-sm text-muted-foreground">
+                {plural(result.data.rejectedWebsites!, 'business was', 'businesses were')} left out because the website was not really theirs (online games, gambling, a different site, or unrelated content).
+              </p>
+            )}
             {results.length < result.data.count && (
               <p className="rounded-md border border-warning/30 bg-warning-soft px-3 py-2 text-sm text-foreground">
                 Only {results.length} of the {result.data.count} leads you asked for matched in {result.data.city}. Try a nearby city, a broader niche, or relax the filters.
