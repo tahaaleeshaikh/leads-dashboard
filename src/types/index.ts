@@ -234,6 +234,11 @@ export interface Settings {
 
 export type KeyName = 'ai' | 'places' | 'pagespeed';
 
+export interface DayCount {
+  date: string;
+  count: number;
+}
+
 export interface DashboardOverview {
   kpis: {
     leadsFound: number;
@@ -243,7 +248,19 @@ export interface DashboardOverview {
     siteDownLeads: number;
     avgHealthScore: number | null;
   };
-  leadsPerDay: { date: string; count: number }[];
+  leadsPerDay: DayCount[];
+  auditsPerDay: DayCount[];
+  emailsPerDay: DayCount[];
+  /** Every lead by its current status (not limited to the period) */
+  pipeline: { status: LeadStatus; count: number }[];
+  /** Audited leads by health score: poor 0-49, fair 50-79, good 80-100 */
+  health: { poor: number; fair: number; good: number };
+  categoryScores: { category: IssueCategory; avg: number; leads: number }[];
+  siteTypes: { type: SiteType | ''; count: number }[];
+  reach: { total: number; email: number; phone: number; whatsapp: number; socials: number; owner: number; apps: number };
+  topNiches: { name: string; leads: number; avgHealth: number | null }[];
+  topCities: { name: string; leads: number; avgHealth: number | null }[];
+  outreach: { emailsSent: number; contacted: number; replied: number; won: number; wonValue: number };
   topIssues: { checkId: string; title: string; category: IssueCategory; severity: Severity; leads: number }[];
   needsAttention: { failedAudits: { id: string; leadId: string; businessName: string; error?: string; finishedAt?: string }[] };
 }
